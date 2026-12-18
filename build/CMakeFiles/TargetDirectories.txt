@@ -1,0 +1,5 @@
+/home/erdan/Рабочий стол/Programming/Projects/Task_Manager/build/CMakeFiles/TaskManager.dir
+/home/erdan/Рабочий стол/Programming/Projects/Task_Manager/build/CMakeFiles/edit_cache.dir
+/home/erdan/Рабочий стол/Programming/Projects/Task_Manager/build/CMakeFiles/rebuild_cache.dir
+/home/erdan/Рабочий стол/Programming/Projects/Task_Manager/build/CMakeFiles/TaskManager_autogen_timestamp_deps.dir
+/home/erdan/Рабочий стол/Programming/Projects/Task_Manager/build/CMakeFiles/TaskManager_autogen.dir
