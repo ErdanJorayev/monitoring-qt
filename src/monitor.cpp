@@ -65,6 +65,12 @@ double Monitor::Cpu()
     return cpu_proc; 
 }
 
+void Ram(uint64_t & totalBytes, uint64_t & availBytes) const
+{
+
+}
+
+
 /*
 SystemSnapshot sample()
 {

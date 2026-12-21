@@ -13,12 +13,17 @@ struct DiskInfo
     uint64_t freeBytes  = 0;  // Свободный объём в байтах
 };
 
+// Данные ОЗУ
+struct Ram_data
+{
+    uint64_t total;     
+    uint64_t available;
+};
+
 // Снимок состояния системы за один цикл опроса
 struct SystemSnapshot 
 {
     double cpuPercent = 0.0;      // Загрузка CPU в процентах
-    uint64_t ramTotalBytes = 0;   // Всего физической ОЗУ в байтах
-    uint64_t ramAvailBytes = 0;   // Доступно ОЗУ в байтах
     std::vector<DiskInfo> disks;  // Список отфильтрованных томов/дисков
 };
 
@@ -32,7 +37,7 @@ private:
     bool hasPrevCpu = false;
     
     double Cpu();
-    void Ram(uint64_t & totalBytes, uint64_t & availBytes) const;
+    Ram_data Ram();
     std::vector<DiskInfo> Disks() const;
 
 public:
