@@ -65,9 +65,57 @@ double Monitor::Cpu()
     return cpu_proc; 
 }
 
-void Ram(uint64_t & totalBytes, uint64_t & availBytes) const
+Ram_data Ram() 
 {
+    // Открываем файл
+    std::ifstream in("/proc/meminfo");
+    if(!in)
+    {
+        std::cerr << "Не удалось открыть /proc/meminfo!\n"
+                  << "Проверьте файл\n";
+        exit(EXIT_FAILURE);
+    }
 
+    Ram_data mem{0, 0};
+
+    std::string MemTot, MemAvlbe, str;
+
+    bool totflag = false;
+    bool avflag = false;
+
+    while (in >> str && (!totflag || !avflag)) 
+    {
+        if (str == "MemTotal:")
+        {
+            in >> MemTot;
+            in >> str;
+            totflag = true;
+        }
+        if (str == "MemAvailable:")
+        {
+            in >> MemAvlbe;
+            in >> str;
+            avflag = true;
+        }
+    }
+
+    in.close();
+
+    const auto[ptr1, ec1] = std::from_chars(MemTot.data(), MemTot.data() 
+                  + MemTot.size(), mem.total);
+    if (ec1 != std::errc{}) 
+        mem.total = 0;
+
+    const auto[ptr2, ec2] = std::from_chars(MemAvlbe.data(), MemAvlbe.data() 
+                  + MemAvlbe.size(), mem.available);
+    if (ec2 != std::errc{}) 
+        mem.available = 0;
+    
+
+    mem.total *= 1024ULL;
+    mem.available *= 1024ULL;
+    
+    return mem;
 }
 
 
