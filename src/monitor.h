@@ -7,8 +7,8 @@
 // Данные по одному смонтированному тому диска.
 struct DiskInfo 
 {
-    std::string mountPoint;   // Точка монтирования, например "/" или "/home"
-    std::string fileSystem;   // Тип файловой системы, например "ext4", "btrfs", "xfs"
+    std::string mountPoint;   // Точка монтирования
+    std::string fileSystem;   // Тип файловой системы
     uint64_t totalBytes = 0;  // Общий размер тома в байтах
     uint64_t freeBytes  = 0;  // Свободный объём в байтах
 };
@@ -23,8 +23,9 @@ struct Ram_data
 // Снимок состояния системы за один цикл опроса
 struct SystemSnapshot 
 {
-    double cpuPercent = 0.0;      // Загрузка CPU в процентах
-    std::vector<DiskInfo> disks;  // Список отфильтрованных томов/дисков
+    double cpuPercent = 0.0;      // Загрузка CPU 
+    Ram_data ramPercent = 0.0;    // Загрузка RAM
+    std::vector<DiskInfo> disks;  // Список отфильтрованных томов
 };
 
 // Главный класс для вычислений

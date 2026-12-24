@@ -4,11 +4,9 @@
 #include <fstream>
 #include <string>
 
-
-// Вычисление первых значений
 Monitor::Monitor()
 {
-    Cpu();
+    Cpu(); // Вычисление первых значений CPU
 }
 
 double Monitor::Cpu()
@@ -112,19 +110,66 @@ Ram_data Ram()
         mem.available = 0;
     
 
-    mem.total *= 1024ULL;
-    mem.available *= 1024ULL;
+    mem.total *= 1024;
+    mem.available *= 1024;
     
     return mem;
 }
 
+std::vector<DiskInfo> Disks()
+{
+    // Открытие файла
+    std::ifstream in("/proc/self/mounts");
+    if(!in)
+    {
+        std::cerr << "Не удалось открыть /proc/self/mounts!\n"
+                  << "Проверьте файл\n";
+        return {};
+    }
 
-/*
+    std::vector<DiskInfo> disks;         // Разделы накопителя
+    std::string source, mount, fs, opts; // Для парсинга
+    int dump = 0, pass = 0;
+
+    while(in >> source >> mount >> fs >> opts >> dump >> pass)
+    {
+        // Поиск реального накопителя
+        if(source.rfind("/dev/", 0) != 0)
+            continue;
+
+        // Фильтр по файловой системе
+        if(fs == "squashfs" || fs == "tmpfs" || fs == "overlay")
+            continue;
+
+        // Создание структуры для размера разделов
+        struct statvfs st{};                  // Создание структуры для размера разделов
+        if(statvfs(mount.c_str(), &st) != 0)  // Вызов syscall linux 
+            continue;
+
+        // f_frsize размер одного блока    
+        const uint64_t blockSz = st.f_frsize;
+        if(blockSz == 0 || st.f_blocks == 0)
+            continue;
+
+        
+        DiskInfo ds;
+        ds.mountPoint = mount;
+        ds.fileSystem = fs;
+        ds.totalBytes = static_cast<uint64_t>(st.f_blocks) * blockSz;
+        ds.freeBytes  = static_cast<uint64_t>(st.f_bavail) * blockSz;
+
+        disks.push_back(ds);
+    }
+
+    in.close();
+    return disks;
+}
+
+
 SystemSnapshot sample()
 {
     SystemSnapshot snap;
-    snap.cpuPercent = measureCpu();
-    measureRam(snap.ramTotalBytes, snap.ramAvailBytes);
-    snap.disks();
+    snap.cpuPercent = Cpu();
+    snap.ramPercent = Ram();
+    snap.disks = Disks();
 }
-*/
