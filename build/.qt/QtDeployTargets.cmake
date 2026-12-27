@@ -1,2 +1,0 @@
-set(__QT_DEPLOY_TARGET_TaskManager_FILE /home/erdan/Рабочий стол/Programming/Projects/Task_Manager/build/TaskManager)
-set(__QT_DEPLOY_TARGET_TaskManager_TYPE EXECUTABLE)
