@@ -23,8 +23,8 @@ struct Ram_data
 // Снимок состояния системы за один цикл опроса
 struct SystemSnapshot 
 {
-    double cpuPercent = 0.0;      // Загрузка CPU 
-    Ram_data ramPercent = 0.0;    // Загрузка RAM
+    uint64_t cpuPercent = 0.0;      // Загрузка CPU 
+    Ram_data ramPercent{0, 0};    // Загрузка RAM
     std::vector<DiskInfo> disks;  // Список отфильтрованных томов
 };
 
@@ -37,12 +37,12 @@ private:
     uint64_t prevTotal = 0;
     bool hasPrevCpu = false;
     
-    double Cpu();
+    uint64_t Cpu();
     Ram_data Ram();
     std::vector<DiskInfo> Disks() const;
 
 public:
-    Monitor() = default
+    Monitor();
     ~Monitor() = default;
 
     // Запрещение копирование и перемещение, чтобы данные 

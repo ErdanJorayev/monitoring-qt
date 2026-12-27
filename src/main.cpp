@@ -1,8 +1,14 @@
 #include "monitor.h"
-#include <iostream>
+#include "window.h"
+#include <QApplication>
 
-int main()
+int main(int argc, char * argv[])
 {
+    QApplication app(argc, argv);
+
+    Data kek;
+
+    kek.show();
     
-    return 0;
+    app.exec();
 }

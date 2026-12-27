@@ -1,15 +1,18 @@
 #include "monitor.h"
 #include <charconv>
+#include <cstdint>
 #include <cstdlib>
 #include <fstream>
 #include <string>
+#include <iostream>
+#include <sys/statvfs.h>
 
 Monitor::Monitor()
 {
     Cpu(); // Вычисление первых значений CPU
 }
 
-double Monitor::Cpu()
+uint64_t Monitor::Cpu()
 {
     // Открываем файл
     std::ifstream in("/proc/stat");
@@ -63,7 +66,7 @@ double Monitor::Cpu()
     return cpu_proc; 
 }
 
-Ram_data Ram() 
+Ram_data Monitor::Ram() 
 {
     // Открываем файл
     std::ifstream in("/proc/meminfo");
@@ -116,7 +119,7 @@ Ram_data Ram()
     return mem;
 }
 
-std::vector<DiskInfo> Disks()
+std::vector<DiskInfo> Monitor::Disks() const
 {
     // Открытие файла
     std::ifstream in("/proc/self/mounts");
@@ -166,10 +169,12 @@ std::vector<DiskInfo> Disks()
 }
 
 
-SystemSnapshot sample()
+SystemSnapshot Monitor::sample()
 {
     SystemSnapshot snap;
     snap.cpuPercent = Cpu();
     snap.ramPercent = Ram();
-    snap.disks = Disks();
+    snap.disks      = Disks();
+
+    return snap;
 }
