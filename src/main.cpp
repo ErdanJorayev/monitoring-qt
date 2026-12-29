@@ -6,7 +6,7 @@ int main(int argc, char * argv[])
 {
     QApplication app(argc, argv);
 
-    Data kek;
+    View kek;
 
     kek.show();
     

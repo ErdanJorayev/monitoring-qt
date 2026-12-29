@@ -1,4 +1,0 @@
-Информацию об устройствах берем из
-1. CPU из proc/stat
-2. RAM из proc/meminfo
-3. Дисковые устройства из QStorageInfo
